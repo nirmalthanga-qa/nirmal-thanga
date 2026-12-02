@@ -28,13 +28,9 @@ export function Hero() {
           </div>
         </div>
         <div className="app" ref={app}>
-          <div>
+          <div className="hero-heading">
             <RoleRoller />
-            {/* <p className="sub">
-              Responsible for end-to-end quality that helps teams ship with
-              confidence.
-            </p> */}
-            <div className="btns">
+            <div className="btns hero-actions">
               <a className="btn p" href="#projects">
                 View my projects
               </a>
@@ -42,11 +38,22 @@ export function Hero() {
                 Download resume ↓
               </a>
             </div>
-            <PassRate />
           </div>
-          <div className="ide-wrap">
-            <CodeEditor />
-            <TestCards />
+          <div className="hero-content">
+            {/* <div className="hero-summary">
+              <p className="hero-copy">
+                I bring end-to-end product development experience—from shaping
+                business and design requirements through rapid AI-assisted
+                prototyping and full-cycle testing to product ownership. I
+                bridge quality engineering and product execution to ship
+                reliable, user-ready software faster.
+              </p>
+              <PassRate />
+            </div> */}
+            <div className="ide-wrap">
+              <CodeEditor />
+              <TestCards />
+            </div>
           </div>
           <HeroBug />
         </div>

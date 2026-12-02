@@ -202,13 +202,12 @@ body.menu .menu {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: clamp(1.5rem, 4vw, 4rem);
+  grid-template-columns: 1fr;
+  gap: clamp(5.5rem, 9vh, 6rem);
   align-content: center;
-  align-items: center;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 5.5rem clamp(1.25rem, 4vw, 2.5rem) 2rem;
+  padding: clamp(4rem, 7vh, 5.5rem) clamp(1.25rem, 4vw, 2.5rem) 2rem;
   opacity: 0;
   pointer-events: none;
   overflow: auto;
@@ -218,36 +217,64 @@ body.menu .menu {
   pointer-events: auto;
 }
 .role {
-  margin: 0 0 1rem;
-  font: 800 clamp(2rem, 4.3vw, 3.6rem)/1.08 var(--display);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18em;
+  margin: 0 0 0.8rem;
+  font: 800 clamp(2.8rem, 6vw, 5rem)/1.1 var(--display);
   letter-spacing: -0.03em;
-  color: var(--acc);
-  height: 2.16em;
+  height: 1.1em;
   overflow: hidden;
 }
 .role .w {
   color: var(--ink);
 }
+.role-static {
+  color: var(--acc);
+}
 .role ul {
+  display: grid;
+  flex: 0 0 auto;
   list-style: none;
   margin: 0;
   padding: 0;
-  animation: roll 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 .role li {
-  height: 2.16em;
+  grid-area: 1 / 1;
+  white-space: nowrap;
 }
-@keyframes roll {
+.role li:first-child {
+  animation: role-quality 9s ease-in-out infinite;
+}
+.role li:nth-child(2) {
+  animation: role-vibe 9s ease-in-out infinite;
+}
+@keyframes role-quality {
   0%,
-  40% {
+  40%,
+  100% {
+    opacity: 1;
     transform: translateY(0);
   }
-  50%,
-  90% {
-    transform: translateY(-2.16em);
+  44%,
+  96% {
+    opacity: 0;
+    transform: translateY(-0.2em);
   }
+}
+@keyframes role-vibe {
+  0%,
+  44%,
+  96%,
   100% {
-    transform: translateY(-4.32em);
+    opacity: 0;
+    transform: translateY(0.2em);
+  }
+  48%,
+  92% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 .sub {
@@ -276,6 +303,39 @@ body.menu .menu {
   background: var(--acc);
   border-color: var(--acc);
   color: #1d1f22;
+}
+.hero-summary {
+  max-width: 30rem;
+}
+.hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+.hero-copy {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.hero-heading {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+.hero-heading .role {
+  text-align: center;
+}
+.hero-actions {
+  justify-content: center;
+}
+.hero-actions .btn {
+  border-radius: 999px;
+  padding: 0.85rem 1.5rem;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.hero-actions .btn:hover {
+  box-shadow: 0 8px 20px -12px var(--acc);
 }
 
 /* editor */
@@ -1066,14 +1126,22 @@ body.menu .menu {
 
 @media (max-width: 820px) {
   .app {
-    grid-template-columns: 1fr;
-    row-gap: clamp(5.25rem, 12svh, 6.5rem);
+    gap: clamp(5.5rem, 9vh, 6rem);
     align-content: start;
     padding-top: 5rem;
   }
+  .hero-content {
+    grid-template-columns: 1fr;
+    row-gap: clamp(5.25rem, 12svh, 6.5rem);
+  }
   .role {
-    font-size: clamp(1.9rem, 9vw, 2.6rem);
-    margin-bottom: 0.6rem;
+    font-size: clamp(2.4rem, 10vw, 3.2rem);
+  }
+  .hero-summary {
+    max-width: none;
+  }
+  .hero-heading {
+    margin-bottom: 1rem;
   }
   .sub {
     font-size: 1rem;
@@ -1108,17 +1176,21 @@ body.menu .menu {
     transition: none;
   }
   .role {
-    height: auto;
+    height: 1.1em;
   }
   .role ul {
+    display: grid;
+  }
+  .role li:first-child,
+  .role li:nth-child(2) {
     animation: none;
   }
-  .role li:last-child {
+  .role li:not(:first-child) {
     display: none;
   }
-  .role li {
-    height: auto;
-    margin-bottom: 0.2rem;
+  .role li:first-child {
+    opacity: 1;
+    transform: none;
   }
   .hint::after {
     animation: none;
@@ -1584,7 +1656,6 @@ footer {
 }
 .contact-bg > .sec {
   position: relative;
-  max-width: 1440px;
 }
 
 /* Let's connect: looping chat conversation */
@@ -1884,6 +1955,8 @@ footer {
 /* Hero: test-result cards above and below the editor */
 .ide-wrap {
   position: relative;
+  width: 100%;
+  max-width: 48rem;
 }
 .tc-layer {
   position: absolute;

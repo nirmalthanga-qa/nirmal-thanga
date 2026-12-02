@@ -1,24 +1,25 @@
 const ROLES = [
-  { lead: "Senior", rest: " Quality Engineer " },
-  {
-    lead: "Automation • ",
-    rest: " AI-Driven ",
-  },
-  // The first role is repeated so the CSS loop wraps around seamlessly.
-  { lead: "Senior", rest: " Quality Engineer " },
+  "Quality",
+  "AI Vibe",
 ] as const;
 
 export function RoleRoller() {
   return (
-    <div className="role" role="text" aria-label="Senior Quality Engineer">
+    <div
+      className="role"
+      role="text"
+      aria-label="Quality Engineer and AI Vibe Engineer"
+    >
       <ul aria-hidden="true">
-        {ROLES.map((r, i) => (
+        {ROLES.map((role, i) => (
           <li key={i}>
-            <span className="w">{r.lead}</span>
-            {r.rest}
+            <span className="w">{role}</span>
           </li>
         ))}
       </ul>
+      <span className="role-static" aria-hidden="true">
+        Engineer
+      </span>
     </div>
   );
 }
