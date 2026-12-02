@@ -3,7 +3,6 @@ import { useIntroScroll } from "../hooks/useIntroScroll";
 import { RoleRoller } from "./RoleRoller";
 import { CodeEditor } from "./CodeEditor";
 import { HeroBug } from "./HeroBug";
-import { PassRate } from "./PassRate";
 import { TestCards } from "./TestCards";
 
 const RESUME_URL = "/nirmal-kumar-resume.pdf";
