@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { useSketch } from '../hooks/useSketch';
 import { Reveal } from './Reveal';
 
@@ -7,8 +6,7 @@ const WAVES = 'M12 170q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0';
 const SUN = 'M231 44a15 15 0 1 0 30 0a15 15 0 1 0-30 0';
 
 export function ArtSketch() {
-  const motion = useRef<SVGElement>(null);
-  const sketch = useSketch(() => (motion.current as unknown as SVGAnimationElement | null)?.beginElement?.());
+  const sketch = useSketch();
 
   return (
     <Reveal as="figure" className="int">
@@ -34,7 +32,12 @@ export function ArtSketch() {
         <circle className="sunfill" cx={246} cy={44} r={15} style={{ fill: 'var(--acc)' }} />
         <path className="sk-line sun" pathLength={1} style={{ stroke: 'var(--acc)' }} d={SUN} />
         <g className="pen">
-          <animateMotion ref={motion} dur="5s" begin="indefinite" fill="freeze" calcMode="linear">
+          <animateMotion
+            dur="5s"
+            begin={sketch.run > 0 ? '0s' : 'indefinite'}
+            fill="freeze"
+            calcMode="linear"
+          >
             <mpath href="#skp" />
           </animateMotion>
           <g transform="rotate(35)">

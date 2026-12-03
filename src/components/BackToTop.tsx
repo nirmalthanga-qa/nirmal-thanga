@@ -1,16 +1,27 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-/** Floating bug-icon button that appears after you scroll down and returns you to the top. */
+/** Fixed bug-icon button shown on mobile and after scrolling on desktop. */
 export function BackToTop() {
   const still = useReducedMotion();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > window.innerHeight);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const mobileViewport = window.matchMedia('(max-width: 820px)');
+    const updateVisibility = () =>
+      setVisible(
+        mobileViewport.matches || window.scrollY > window.innerHeight,
+      );
+
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    window.addEventListener('resize', updateVisibility);
+    mobileViewport.addEventListener('change', updateVisibility);
+    return () => {
+      window.removeEventListener('scroll', updateVisibility);
+      window.removeEventListener('resize', updateVisibility);
+      mobileViewport.removeEventListener('change', updateVisibility);
+    };
   }, []);
 
   return (

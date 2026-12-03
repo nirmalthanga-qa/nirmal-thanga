@@ -1,6 +1,7 @@
 import { projectGroups, type ProjectGroup } from "../data/projects";
 import { Reveal } from "./Reveal";
-import { ProjectTestRunner } from "./ProjectTestRunner";
+import { CodeEditor } from "./CodeEditor";
+import { TestCards } from "./TestCards";
 // import { WanderingLaptop } from "./Wanderers";
 
 function ProjectCards({
@@ -51,7 +52,10 @@ export function Projects() {
             {freelance ? (
               <div className="freelance-project-layout">
                 {cards}
-                <ProjectTestRunner />
+                <div className="ide-wrap">
+                  <CodeEditor />
+                  <TestCards />
+                </div>
               </div>
             ) : (
               cards

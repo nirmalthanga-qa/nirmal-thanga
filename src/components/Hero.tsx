@@ -1,10 +1,9 @@
 import { useRef } from "react";
+import workCutout from "../assets/work-cutout.png";
 import { useIntroScroll } from "../hooks/useIntroScroll";
 import { RoleRoller } from "./RoleRoller";
-import { CodeEditor } from "./CodeEditor";
 import { HeroBug } from "./HeroBug";
 import { ProductJourney } from "./ProductJourney";
-import { TestCards } from "./TestCards";
 
 const RESUME_URL = "/nirmal-kumar-resume.pdf";
 
@@ -51,10 +50,9 @@ export function Hero() {
               <PassRate />
             </div> */}
             <ProductJourney />
-            <div className="ide-wrap">
-              <CodeEditor />
-              <TestCards />
-            </div>
+            <figure className="hero-art" aria-hidden="true">
+              <img src={workCutout} alt="" />
+            </figure>
           </div>
           <HeroBug />
         </div>

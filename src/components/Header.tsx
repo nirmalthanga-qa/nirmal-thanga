@@ -1,4 +1,4 @@
-import menuIcon from '../assets/menu.png';
+import menuIcon from "../assets/menu.png";
 
 interface HeaderProps {
   open: boolean;

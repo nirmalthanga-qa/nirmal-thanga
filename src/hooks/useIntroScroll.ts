@@ -24,8 +24,20 @@ export function useIntroScroll({ track, intro, app, hint }: IntroRefs): void {
     const a = app.current;
     const h = hint.current;
     if (!t || !i || !a || !h) return;
+    const mobileViewport = window.matchMedia('(max-width: 820px)');
 
     const frame = () => {
+      if (mobileViewport.matches) {
+        i.style.opacity = '1';
+        i.style.transform = '';
+        i.style.visibility = 'visible';
+        a.style.opacity = '1';
+        a.style.transform = '';
+        a.classList.add('live');
+        h.style.opacity = '1';
+        return;
+      }
+
       const span = t.offsetHeight - window.innerHeight;
       const p = span > 0 ? clamp(window.scrollY / span) : 1;
       const out = clamp(p / 0.5);
@@ -52,10 +64,12 @@ export function useIntroScroll({ track, intro, app, hint }: IntroRefs): void {
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', frame);
+    mobileViewport.addEventListener('change', frame);
     frame();
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', frame);
+      mobileViewport.removeEventListener('change', frame);
     };
   }, [track, intro, app, hint, still]);
 }

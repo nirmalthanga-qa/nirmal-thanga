@@ -7,7 +7,7 @@ import { useReducedMotion } from './useReducedMotion';
  * CSS animations start from the beginning. With reduced motion the finished
  * drawing is shown and nothing animates.
  */
-export function useSketch(onStart?: () => void) {
+export function useSketch() {
   const still = useReducedMotion();
   const ref = useRef<SVGSVGElement>(null);
   const [run, setRun] = useState(0);
@@ -28,11 +28,6 @@ export function useSketch(onStart?: () => void) {
     io.observe(el);
     return () => io.disconnect();
   }, [still]);
-
-  useEffect(() => {
-    if (run > 0 && !still) onStart?.();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [run, still]);
 
   const className = `sks${still ? ' static' : run > 0 ? ' draw' : ''}`;
   const replay = () => {
