@@ -1489,8 +1489,10 @@ body.menu .menu {
     gap: clamp(5.5rem, 9vh, 6rem);
     align-content: start;
     padding-top: clamp(8.5rem, 14svh, 10rem);
+    opacity: 1;
     overflow: visible;
     pointer-events: auto;
+    transform: none;
     will-change: auto;
   }
   .hero-content {
@@ -1603,10 +1605,13 @@ footer a,
 .burger {
   border-radius: 12px;
   border: 0;
-  background: transparent;
+  background: var(--bar);
+  color: var(--acc);
 }
-.burger img {
+.burger span {
   display: block;
+  font: 800 2rem/1 Arial, Helvetica, sans-serif;
+  letter-spacing: -0.08em;
 }
 .burger[aria-expanded="true"] {
   outline: 2px solid var(--acc);
@@ -1866,7 +1871,7 @@ footer a {
     grid-template-columns: minmax(0, 1fr);
   }
   .rv.from-right {
-    transform: translateX(28px);
+    transform: translateY(18px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,3 @@
-import menuIcon from "../assets/menu.png";
-
 interface HeaderProps {
   open: boolean;
   onToggle: () => void;
@@ -20,7 +18,7 @@ export function Header({ open, onToggle }: HeaderProps) {
         aria-controls="menu"
         onClick={onToggle}
       >
-        <img width={44} height={44} src={menuIcon} alt="" />
+        <span aria-hidden="true">N</span>
       </button>
     </header>
   );
