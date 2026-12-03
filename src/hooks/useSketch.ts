@@ -18,7 +18,7 @@ export function useSketch() {
     if (!el) return;
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
           setRun((r) => r || 1);
           io.disconnect();
         }

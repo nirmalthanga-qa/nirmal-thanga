@@ -1362,12 +1362,8 @@ body.menu .menu {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
 }
-.pen,
 .appear {
   opacity: 0;
-}
-.sks.draw .pen {
-  opacity: 1;
 }
 .sks.draw .sk-line.m {
   animation: sk-draw 2.77s linear forwards;
