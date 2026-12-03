@@ -1,17 +1,27 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-/** Fixed bug-icon button shown on mobile and after scrolling on desktop. */
+/** Fixed bug-icon button shown in the contact section on mobile and after scrolling on desktop. */
 export function BackToTop() {
   const still = useReducedMotion();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const mobileViewport = window.matchMedia('(max-width: 820px)');
-    const updateVisibility = () =>
-      setVisible(
-        mobileViewport.matches || window.scrollY > window.innerHeight,
-      );
+    const updateVisibility = () => {
+      if (mobileViewport.matches) {
+        const contact = document.getElementById('contact');
+        const bounds = contact?.getBoundingClientRect();
+        setVisible(
+          bounds !== undefined &&
+            bounds.bottom > 0 &&
+            bounds.top < window.innerHeight,
+        );
+        return;
+      }
+
+      setVisible(window.scrollY > window.innerHeight);
+    };
 
     updateVisibility();
     window.addEventListener('scroll', updateVisibility, { passive: true });
