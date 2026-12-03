@@ -2,8 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent } from "react";
 
 const INITIAL = [
   "// Confidence in every release",
-  "test('portfolio works', ",
-  "async ({ page }) => {",
+  "test('portfolio works', async ({ page }) => {",
   "  await page.goto('/');",
   "  const title = page.locator('h1');",
   "  await expect(title).toBeVisible();",

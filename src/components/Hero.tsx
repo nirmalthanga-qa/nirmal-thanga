@@ -3,6 +3,7 @@ import { useIntroScroll } from "../hooks/useIntroScroll";
 import { RoleRoller } from "./RoleRoller";
 import { CodeEditor } from "./CodeEditor";
 import { HeroBug } from "./HeroBug";
+import { ProductJourney } from "./ProductJourney";
 import { TestCards } from "./TestCards";
 
 const RESUME_URL = "/nirmal-kumar-resume.pdf";
@@ -49,6 +50,7 @@ export function Hero() {
               </p>
               <PassRate />
             </div> */}
+            <ProductJourney />
             <div className="ide-wrap">
               <CodeEditor />
               <TestCards />

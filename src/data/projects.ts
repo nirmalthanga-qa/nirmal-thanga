@@ -16,12 +16,12 @@ export interface ProjectGroup {
 
 export const projectGroups: readonly ProjectGroup[] = [
   {
-    title: "Independent Consultant / Freelance Projects",
+    title: "Freelance Projects",
     projects: [
       {
-        title: "Software QA Support",
+        title: "Cloud Kitchen & Child Development Applications",
         description:
-          "Offering freelance QA support to help businesses deliver reliable, high-quality software through comprehensive testing and quality assurance. Specializing in end-to-end test automation using Playwright with TypeScript, covering critical user journeys, UI workflows, and API validation.",
+          "Delivering end-to-end freelance software engineering, quality assurance, and product development to help businesses ship reliable, scalable applications. Experienced in AI-assisted full-stack development using Next.js, React, Tailwind CSS, and PostgreSQL, alongside strategic product ownership from concept to launch. On the quality front, I specialize in comprehensive test automation with Playwright and TypeScript, ensuring seamless UI workflows, API validation, and rock-solid coverage across critical user journeys.",
       },
     ],
   },
@@ -29,17 +29,17 @@ export const projectGroups: readonly ProjectGroup[] = [
     title: "US Federal Healthcare IT",
     projects: [
       {
-        title: "Quality Payment Program (QPP)",
+        title: "Quality Payment Program",
         description:
           "A CMS program supporting high-quality, value-based healthcare by connecting Medicare clinician payments to performance. It supports quality reporting and participation in value-based payment pathways.",
       },
       {
-        title: "Measure Authoring Tool (MAT)",
+        title: "Measure Authoring Tool",
         description:
           "A web-based tool used by measure developers to create electronic clinical quality measures (eCQMs). It helps define measure logic and structure for evaluating healthcare quality using electronic data.",
       },
       {
-        title: "Medicaid and CHIP (MAC)",
+        title: "Medicaid and CHIP",
         description:
           "Medicaid and the Children’s Health Insurance Program (CHIP) provide health coverage to eligible populations. Medicaid serves eligible low-income adults, children, pregnant women, older adults, and people with disabilities, while CHIP extends coverage to eligible children.",
       },
@@ -66,11 +66,11 @@ export const projectGroups: readonly ProjectGroup[] = [
           label: "Visit SDET Practice Lab ↗",
         },
       },
-      // {
-      //   title: "Professional Portfolio",
-      //   description:
-      //     "My professional portfolio showcasing my quality engineering experience, skills, and development journey.",
-      // },
+      {
+        title: "Professional Portfolio",
+        description:
+          "My professional portfolio showcasing my quality engineering experience, skills, and development journey.",
+      },
     ],
   },
 ];
