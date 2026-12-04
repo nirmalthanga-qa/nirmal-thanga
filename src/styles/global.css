@@ -84,6 +84,11 @@ a {
   place-content: center;
   gap: 5px;
   padding: 0;
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
 }
 nav.menu {
   position: fixed;
@@ -109,14 +114,14 @@ body.menu .menu {
     opacity 0.3s,
     transform 0.3s;
 }
-.menu ul {
+nav.menu ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   gap: 0.2rem;
 }
-.menu a {
+nav.menu a {
   display: block;
   font: 800 clamp(1.8rem, 6vw, 3.2rem)/1.2 var(--display);
   letter-spacing: -0.02em;
@@ -126,8 +131,8 @@ body.menu .menu {
     color 0.2s,
     transform 0.2s;
 }
-.menu a:hover,
-.menu a:focus-visible {
+nav.menu a:hover,
+nav.menu a:focus-visible {
   color: var(--ink);
   transform: translateX(8px);
 }
@@ -234,27 +239,26 @@ body.menu .menu {
 }
 @keyframes role-quality {
   0%,
-  40%,
+  56%,
   100% {
     opacity: 1;
     transform: translateY(0);
   }
-  44%,
-  96% {
+  68%,
+  88% {
     opacity: 0;
     transform: translateY(-0.2em);
   }
 }
 @keyframes role-vibe {
   0%,
-  44%,
-  96%,
+  56%,
   100% {
     opacity: 0;
     transform: translateY(0.2em);
   }
-  48%,
-  92% {
+  68%,
+  88% {
     opacity: 1;
     transform: translateY(0);
   }
@@ -1557,7 +1561,9 @@ body.menu .menu {
   .hint::after {
     animation: none;
   }
-  .menu a {
+  nav.menu,
+  nav.menu a,
+  .burger {
     transition: none;
   }
 }
@@ -1611,6 +1617,9 @@ footer a,
 }
 .burger[aria-expanded="true"] {
   outline: 2px solid var(--acc);
+  transform: rotate(90deg);
+  background-color: var(--acc);
+  color: var(--bg);
 }
 .lg img {
   width: 46%;

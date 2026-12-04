@@ -28,13 +28,16 @@ export function useIntroScroll({ track, intro, app, hint }: IntroRefs): void {
 
     const frame = () => {
       if (mobileViewport.matches) {
-        i.style.opacity = '1';
-        i.style.transform = '';
-        i.style.visibility = 'visible';
+        const transitionHeight = i.offsetHeight || window.innerHeight;
+        const introProgress = clamp(-i.getBoundingClientRect().top / transitionHeight);
+
+        i.style.opacity = String(1 - introProgress);
+        i.style.transform = still ? '' : `scale(${1 - introProgress * 0.4})`;
+        i.style.visibility = introProgress >= 1 ? 'hidden' : 'visible';
         a.style.opacity = '1';
         a.style.transform = '';
         a.classList.add('live');
-        h.style.opacity = '1';
+        h.style.opacity = String(1 - clamp(introProgress / 0.2));
         return;
       }
 
