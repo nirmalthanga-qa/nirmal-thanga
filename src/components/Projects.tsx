@@ -1,8 +1,56 @@
+import { useId, useRef } from "react";
 import { projectGroups, type ProjectGroup } from "../data/projects";
 import { Reveal } from "./Reveal";
 import { CodeEditor } from "./CodeEditor";
 import { TestCards } from "./TestCards";
 // import { WanderingLaptop } from "./Wanderers";
+
+function ProjectScreenshots({
+  title,
+  screenshots,
+}: {
+  title: string;
+  screenshots: NonNullable<ProjectGroup["projects"][number]["screenshots"]>;
+}) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+
+  return (
+    <>
+      <button
+        className="go"
+        type="button"
+        onClick={() => dialogRef.current?.showModal()}
+      >
+        View "nook" App Banner
+      </button>
+      <dialog
+        className="project-preview"
+        ref={dialogRef}
+        aria-labelledby={titleId}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <div className="project-preview-heading">
+          <h2 id={titleId}>{title} screenshots</h2>
+          <button
+            className="project-preview-close"
+            type="button"
+            onClick={() => dialogRef.current?.close()}
+            aria-label="Close screenshots"
+            autoFocus
+          >
+            &times;
+          </button>
+        </div>
+        {screenshots.map((screenshot) => (
+          <img key={screenshot.src} src={screenshot.src} alt={screenshot.alt} />
+        ))}
+      </dialog>
+    </>
+  );
+}
 
 function ProjectCards({
   group,
@@ -27,6 +75,9 @@ function ProjectCards({
               >
                 {p.link.label}
               </a>
+            )}
+            {p.screenshots && (
+              <ProjectScreenshots title={p.title} screenshots={p.screenshots} />
             )}
           </article>
         </Reveal>

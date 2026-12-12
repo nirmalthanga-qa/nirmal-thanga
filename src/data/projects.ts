@@ -3,10 +3,16 @@ export interface ProjectLink {
   label: string;
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+}
+
 export interface Project {
   title: string;
   description: string;
   link?: ProjectLink;
+  screenshots?: readonly ProjectScreenshot[];
 }
 
 export interface ProjectGroup {
@@ -49,12 +55,12 @@ export const projectGroups: readonly ProjectGroup[] = [
     title: "Personal projects",
     projects: [
       {
-        title: "SDET Learning Hub",
+        title: "NextGen QE",
         description:
-          "A learning platform for software testers with guided lessons in quality engineering, TypeScript, Playwright, Cypress, API testing, and AI-assisted testing. Learners can follow a roadmap and track their progress as they complete each lesson.",
+          "Built NextGen QE, a full-stack Quality Engineering learning platform and live AUT using Next.js, TypeScript, Prisma, and PostgreSQL (pgvector), lessons across 11 tracks, interview Q&As, a Playwright Playground, and Swagger-documented RBAC APIs.",
         link: {
-          href: "https://sdet-learning-hub.vercel.app/",
-          label: "Visit SDET Learning Hub ↗",
+          href: "https://nextgenqe.nirmal-thanga.com",
+          label: "Visit NextGen QE ↗",
         },
       },
       {
@@ -62,9 +68,20 @@ export const projectGroups: readonly ProjectGroup[] = [
         description:
           "Pick between Playwright, Cypress, and Selenium to practice automation testing. A hands-on learning platform in development for aspiring and experienced SDETs.",
         link: {
-          href: "https://sdet-practice-lab.onrender.com/",
+          href: "https://sdetpractice.nirmal-thanga.com",
           label: "Visit SDET Practice Lab ↗",
         },
+      },
+      {
+        title: "nook - Android Mobile App",
+        description:
+          "I built nook — a 100% offline, privacy-first personal Android app designed to keep your entire digital life in one encrypted place, with zero cloud servers or tracking. Why I built it: Most productivity and vault apps split your notes, documents, photos, tasks, and personal trackers across separate cloud services. I wanted a single fast, minimalist mobile app where everything stays strictly on-device.",
+        screenshots: [
+          {
+            src: "/nook-app-banner.png",
+            alt: "Three Nook Android app screens showing the home dashboard, encrypted documents, and journal",
+          },
+        ],
       },
       {
         title: "Professional Portfolio",
