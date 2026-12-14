@@ -68,7 +68,7 @@ export const projectGroups: readonly ProjectGroup[] = [
         description:
           "Pick between Playwright, Cypress, and Selenium to practice automation testing. A hands-on learning platform in development for aspiring and experienced SDETs.",
         link: {
-          href: "https://sdetpractice.nirmal-thanga.com",
+          href: "https://sdetpracticehub.nirmal-thanga.com",
           label: "Visit SDET Practice Lab ↗",
         },
       },
